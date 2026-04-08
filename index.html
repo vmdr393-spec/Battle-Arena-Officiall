@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tournament Hub - Join the Battle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo-area" id="nav-home">
+      <img id="header-logo" src="" alt="Logo" style="display:none;">
+      <h1 id="header-title">Tournament Hub</h1>
+    </div>
+    <nav class="desktop-nav">
+      <a href="#" class="active" data-target="home-section">Home</a>
+      <a href="#" data-target="tournaments-section">Tournaments</a>
+      <a href="#" data-target="my-regs-section">Tournament Registered</a>
+      <a href="#" data-target="leaderboard-section">Leaderboard</a>
+      <a href="#" data-target="policies-section">Policies</a>
+    </nav>
+    <div class="auth-area text-right">
+      <button id="nav-auth-btn" class="btn outline-btn">Login / Register</button>
+      <div id="nav-profile" style="display:none;" class="profile-info">
+        <span id="nav-username"></span>
+        <button id="nav-profile-btn" class="btn outline-btn primary-btn ml-1">Profile</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav mobile-only">
+    <a href="#" data-target="home-section" class="active"><i class="fas fa-home"></i>Home</a>
+    <a href="#" data-target="tournaments-section"><i class="fas fa-gamepad"></i>Battle</a>
+    <a href="#" data-target="my-regs-section"><i class="fas fa-ticket-alt"></i>Registered</a>
+    <a href="#" data-target="leaderboard-section"><i class="fas fa-trophy"></i>Ranks</a>
+    <a href="#" id="bottom-profile-btn"><i class="fas fa-user"></i>Profile</a>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <main id="main-content">
+
+
+    <!-- HOME SECTION -->
+    <section id="home-section" class="view-section active">
+
+      <!-- Hero -->
+      <div class="home-hero">
+        <div class="home-hero-overlay"></div>
+        <div class="home-hero-content">
+          <div class="home-logo-circle" id="home-logo-wrap">
+            <img id="home-hero-logo" src="" alt="Logo" style="display:none;">
+            <span id="home-hero-initial">🏆</span>
+          </div>
+          <h1 id="home-hero-title">Tournament Hub</h1>
+          <p id="home-hero-tagline" class="home-tagline">Join the Battle. Prove Your Skill. Win Real Prizes.</p>
+          <button class="btn primary-btn large-btn" onclick="document.querySelector('[data-target=tournaments-section]').click()">🎮 View Tournaments</button>
+        </div>
+      </div>
+
+      <!-- Video Guide Section -->
+      <div class="container">
+        <div class="home-section-header">
+          <h2>📺 Guide Videos</h2>
+          <p>Watch our guides to understand how to participate</p>
+        </div>
+        <div id="home-videos-grid" class="home-videos-grid"></div>
+      </div>
+
+      <!-- Proof / Trust Gallery -->
+      <div class="container" style="padding-bottom:60px;">
+        <div class="home-section-header">
+          <h2>✅ Payment & Match Proofs</h2>
+          <p>Real proofs from our past tournaments — 100% trusted</p>
+        </div>
+        <div id="home-proofs-grid" class="home-proofs-grid"></div>
+      </div>
+
+    </section>
+
+    <!-- Tournaments Section -->
+    <section id="tournaments-section" class="view-section container pt-4">
+      <div class="filter-bar sticky">
+        <div class="filter-group">
+          <strong>Status:</strong>
+          <button class="pill active" data-filter="status" data-val="">All</button>
+          <button class="pill" data-filter="status" data-val="upcoming">Upcoming</button>
+          <button class="pill" data-filter="status" data-val="live">Live</button>
+        </div>
+        <div class="filter-group">
+          <strong>Mode:</strong>
+          <button class="pill active" data-filter="mode" data-val="">All</button>
+          <button class="pill" data-filter="mode" data-val="solo">Solo</button>
+          <button class="pill" data-filter="mode" data-val="duo">Duo</button>
+          <button class="pill" data-filter="mode" data-val="squad">Squad</button>
+        </div>
+        <input type="text" id="tour-search" placeholder="Search tournaments..." class="search-input">
+      </div>
+      
+      <div id="hero-tournament" class="mb-4"></div>
+      
+      <div class="tour-grid" id="tour-grid"></div>
+    </section>
+
+    <!-- My Registrations Section -->
+    <section id="my-regs-section" class="view-section container pt-4">
+      <h2 class="text-center mb-2">Tournament Registered</h2>
+      <div id="my-regs-list" class="my-regs-list"></div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard-section" class="view-section container pt-4">
+      <h2 class="text-center mb-2">Leaderboards</h2>
+      <div class="tabs text-center mb-2">
+        <button class="tab-btn active" data-lb-period="daily">Daily</button>
+        <button class="tab-btn" data-lb-period="weekly">Weekly</button>
+        <button class="tab-btn" data-lb-period="monthly">Monthly</button>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr><th>Rank</th><th>Player</th><th>Kills</th><th>Points</th><th>Prize</th></tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Policies / Contact Section -->
+    <section id="policies-section" class="view-section container pt-4">
+      <h2 class="text-center mb-2">Contact Us</h2>
+      <div class="social-links text-center mb-4" id="social-links"></div>
+      
+      <h2 class="text-center mb-2 mt-4">Policies</h2>
+      
+      <div class="accordion">
+        <div class="param-header" onclick="this.classList.toggle('active')">Tournament Rules <span>▼</span></div>
+        <div class="param-body" id="rules-text"></div>
+
+        <div class="param-header" onclick="this.classList.toggle('active')">Privacy Policy <span>▼</span></div>
+        <div class="param-body" id="privacy-text"></div>
+
+        <div class="param-header" onclick="this.classList.toggle('active')">Refund Policy <span>▼</span></div>
+        <div class="param-body" id="refund-text"></div>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- Auth Modals -->
+  <div id="auth-modal" class="modal-container">
+    <div class="modal-backdrop" onclick="closeAuth()"></div>
+    <div class="modal-content auth-card">
+      <button class="icon-btn right" onclick="closeAuth()">&times;</button>
+      
+      <div id="login-view">
+        <h2 class="text-center">Login</h2>
+        <form id="user-login-form">
+          <input type="email" id="login-email" placeholder="Gmail" required>
+          <input type="password" id="login-pass" placeholder="Password" required>
+          <button type="submit" class="btn primary-btn full-width mt-1">Login</button>
+        </form>
+        <p class="text-center mt-2 text-sm">
+          <a href="#" id="forgot-link" target="_blank" class="highlight">Forgot details? Contact Support</a>
+        </p>
+        <p class="text-center mt-2 text-sm border-t pt-1">
+          No account? <a href="#" onclick="switchAuth('register')" class="highlight">Register</a>
+        </p>
+      </div>
+
+      <div id="register-view" style="display:none;">
+        <h2 class="text-center">Register</h2>
+        <form id="user-register-form">
+          <div class="form-grid-2">
+            <input type="text" id="reg-name" placeholder="Full Name" required>
+            <input type="text" id="reg-ign" placeholder="In-Game Name" required>
+            <input type="text" id="reg-uid" placeholder="UID" required>
+            <input type="text" id="reg-whatsapp" placeholder="WhatsApp Number" required>
+          </div>
+          <input type="email" id="reg-email" placeholder="Gmail (Login ID)" required>
+          <input type="password" id="reg-pass" placeholder="Password (min 8 chars)" minlength="8" required>
+          <input type="text" id="reg-addr" placeholder="Address (Optional)">
+          
+          <div class="mt-2 mb-2 p-2" style="background: rgba(245, 166, 35, 0.1); border-left: 3px solid var(--accent); border-radius: 4px;">
+            <p class="text-sm" style="color: var(--accent); margin-bottom: 8px;"><strong>Winning Prize Receive:</strong> Add your UPI Number & QR Scanner so we can send your winnings directly to your account.</p>
+            <input type="text" id="reg-upi" placeholder="UPI Phone Number (Required for prize)">
+            <label class="text-sm" style="display:block; margin-top:10px;">UPI QR Scanner Screenshot (Required for prize)</label>
+            <input type="file" id="reg-upi-file" accept="image/*">
+          </div>
+          
+          <button type="submit" class="btn primary-btn full-width mt-1">Register</button>
+        </form>
+        <p class="text-center mt-2 text-sm border-t pt-1">
+          Already have an account? <a href="#" onclick="switchAuth('login')" class="highlight">Login</a>
+        </p>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal-container">
+    <div class="modal-backdrop" onclick="closeProfile()"></div>
+    <div class="modal-content profile-card">
+      <div class="modal-header">
+        <h2>My Profile</h2>
+        <button class="icon-btn" onclick="closeProfile()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="p-details-view">
+          <form id="profile-edit-form">
+            <div class="form-grid-2">
+              <div class="form-group"><label>Name</label><input type="text" id="p-name" required></div>
+              <div class="form-group"><label>In-Game Name</label><input type="text" id="p-ign" required></div>
+              <div class="form-group"><label>UID</label><input type="text" id="p-uid" required></div>
+              <div class="form-group"><label>WhatsApp</label><input type="text" id="p-whatsapp" required></div>
+              <div class="form-group"><label>Address</label><input type="text" id="p-addr"></div>
+            </div>
+            
+            <div class="mt-2 mb-2 p-2" style="background: rgba(245, 166, 35, 0.1); border-left: 3px solid var(--accent); border-radius: 4px;">
+               <p class="text-sm" style="color: var(--accent); margin-bottom: 8px;"><strong>Winning Prize Receive:</strong> Update your UPI Number & QR Scanner to receive tournament winnings.</p>
+               <div class="form-group"><label>UPI Phone</label><input type="text" id="p-upi"></div>
+               <div class="form-group">
+                 <label>Update UPI QR Scanner</label>
+                 <input type="file" id="p-upi-file" accept="image/*">
+               </div>
+            </div>
+            
+            <div class="form-group"><label>Gmail (Cannot be changed)</label><input type="email" id="p-email" readonly disabled></div>
+            <button type="submit" class="btn primary-btn right">Save Updates</button>
+          </form>
+          <button class="btn danger-btn mt-2" onclick="userLogout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tournament Registration Modal -->
+  <div id="tour-reg-modal" class="modal-container">
+    <div class="modal-backdrop" onclick="closeTourReg()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tour-reg-title">Register</h2>
+        <button class="icon-btn" onclick="closeTourReg()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="payment-info mb-2 text-center">
+          <p>Please scan QR or pay <strong>₹<span id="tour-reg-fee"></span></strong></p>
+          <img id="tour-reg-qr" src="" class="image-preview" style="max-width: 200px; display:none; margin: 10px auto;">
+          <p id="tour-reg-upi-no" style="display:none; font-family:monospace; margin-top:5px; padding: 5px; background: rgba(0,0,0,0.3); border-radius: 4px; border: 1px solid var(--border-color);"></p>
+        </div>
+        <form id="tour-reg-form">
+          <input type="hidden" id="tr-tour-id">
+          <input type="hidden" id="tr-mode">
+          
+          <div id="team-inputs-container"></div>
+          
+          <div class="form-group mt-2">
+            <label>Upload Payment Screenshot <span class="highlight">*</span></label>
+            <input type="file" id="tr-payment-file" accept="image/*" required>
+          </div>
+          <button type="submit" class="btn primary-btn full-width mt-1">Submit Registration</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container text-center">
+      <h3 id="footer-logo">Tournament Hub</h3>
+      <div id="footer-socials" class="social-links mt-1"></div>
+      <p id="footer-copy" class="mt-2 text-sm">© 2026 Tournament Hub.</p>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container"></div>
+  <div id="loading-overlay" class="loading-overlay"><div class="spinner"></div></div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="modal-container">
+    <div class="modal-backdrop" onclick="document.getElementById('rules-modal').classList.remove('active')"></div>
+    <div class="modal-content" style="max-width:540px; position:relative; z-index:2001;">
+      <div class="modal-header">
+        <h2>📋 Tournament Rules</h2>
+        <button class="icon-btn" onclick="document.getElementById('rules-modal').classList.remove('active')">&times;</button>
+      </div>
+      <div id="rules-modal-body" class="modal-body" style="line-height:1.9; white-space:pre-line; max-height:65vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox-modal">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img class="lightbox-content" id="lightbox-img">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

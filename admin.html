@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Tournament Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="adminstyl.css">
+</head>
+<body>
+
+  <!-- Login Overlay -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card">
+      <h2>Admin Login</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-user" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" required>
+        </div>
+        <div id="login-error" class="error-text"></div>
+        <button type="submit" class="btn primary-btn full-width">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-container" id="app-container" style="display: none;">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Tournament Admin</h2>
+        <button id="close-sidebar-btn" class="mobile-only icon-btn">&times;</button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
+        <a href="#" class="nav-item" data-section="home">Home Content</a>
+        <a href="#" class="nav-item" data-section="users">Users</a>
+        <a href="#" class="nav-item" data-section="tournaments">Tournaments</a>
+        <a href="#" class="nav-item" data-section="registrations">Registrations</a>
+        <a href="#" class="nav-item" data-section="leaderboard">Leaderboard</a>
+        <a href="#" class="nav-item" data-section="settings">Site Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button id="hamburger-btn" class="mobile-only icon-btn">☰</button>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <button id="logout-btn" class="btn outline-btn">Logout</button>
+        </div>
+      </header>
+
+      <!-- Sections -->
+      <div class="content-wrapper">
+        
+        <!-- Dashboard Section -->
+        <section id="section-dashboard" class="page-section active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>Total Users</h3>
+              <p class="stat-value" id="stat-users">...</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Tournaments</h3>
+              <p class="stat-value" id="stat-tournaments">...</p>
+            </div>
+            <div class="stat-card">
+              <h3>Pending Payments</h3>
+              <p class="stat-value warning" id="stat-pending">...</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Registrations</h3>
+              <p class="stat-value" id="stat-registrations">...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Home Content Section -->
+        <section id="section-home" class="page-section">
+          
+          <div style="margin-bottom: 40px;">
+            <div class="section-actions" style="margin-bottom: 10px;">
+              <h2>📺 Guide Videos</h2>
+              <button class="btn primary-btn" onclick="editHomeContent(null, 'video')">+ Add Video</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Order</th><th>Title</th><th>URL</th><th>Active</th><th>Actions</th></tr></thead>
+                <tbody id="admin-home-videos-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-actions" style="margin-bottom: 10px;">
+              <h2>✅ Proof Gallery</h2>
+              <button class="btn primary-btn" onclick="editHomeContent(null, 'proof')">+ Add Proof</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>Order</th><th>Image</th><th>Title</th><th>Active</th><th>Actions</th></tr></thead>
+                <tbody id="admin-home-proofs-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Users Section -->
+        <section id="section-users" class="page-section">
+          <div class="section-actions">
+            <input type="text" id="user-search" placeholder="Search by name or gmail..." class="search-input">
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>In-Game Name</th>
+                  <th>UID</th>
+                  <th>Gmail</th>
+                  <th>WhatsApp</th>
+                  <th>Registered At</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="users-pagination"></div>
+        </section>
+
+        <!-- Tournaments Section -->
+        <section id="section-tournaments" class="page-section">
+          <div class="section-actions">
+            <button id="add-tournament-btn" class="btn primary-btn">+ Add Tournament</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Mode</th>
+                  <th>Status</th>
+                  <th>Entry Fee</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tournaments-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Registrations Section -->
+        <section id="section-registrations" class="page-section">
+          <div class="section-actions filters-row">
+            <select id="reg-filter-tournament" class="filter-select"><option value="">All Tournaments</option></select>
+            <select id="reg-filter-status" class="filter-select">
+              <option value="">All Status</option>
+              <option value="true">Confirmed</option>
+              <option value="false">Pending</option>
+            </select>
+            <select id="reg-filter-mode" class="filter-select">
+              <option value="">All Modes</option>
+              <option value="solo">Solo</option>
+              <option value="duo">Duo</option>
+              <option value="squad">Squad</option>
+            </select>
+            <input type="text" id="reg-search" placeholder="Search player/UID..." class="search-input">
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tournament</th>
+                  <th>Mode</th>
+                  <th>Player(s)</th>
+                  <th>UID(s)</th>
+                  <th>WhatsApp</th>
+                  <th>Proof</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="registrations-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="registrations-pagination"></div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="section-leaderboard" class="page-section">
+          <div class="section-actions">
+            <div class="tabs">
+              <button class="tab-btn active" data-period="daily">Daily</button>
+              <button class="tab-btn" data-period="weekly">Weekly</button>
+              <button class="tab-btn" data-period="monthly">Monthly</button>
+            </div>
+            <button id="add-leaderboard-btn" class="btn primary-btn">+ Add Entry</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Player Name</th>
+                  <th>Kills</th>
+                  <th>Points</th>
+                  <th>Prize</th>
+                  <th>Period Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="section-settings" class="page-section">
+          <form id="settings-form" class="settings-form" autocomplete="off">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Site Name</label>
+                <input type="text" id="set-site-name" required>
+              </div>
+              <div class="form-group">
+                <label>Site Logo</label>
+                <input type="file" id="set-site-logo" accept="image/*">
+                <img id="set-logo-preview" class="image-preview" src="" alt="">
+              </div>
+              <div class="form-group">
+                <label>Copyright Text</label>
+                <input type="text" id="set-copyright">
+              </div>
+              <div class="form-group"><label>WhatsApp Support Link</label><input type="text" id="set-wa-support" placeholder="https://..."></div>
+              <div class="form-group"><label>WhatsApp Social</label><input type="text" id="set-social-wa" placeholder="https://..."></div>
+              <div class="form-group"><label>Facebook</label><input type="text" id="set-social-fb" placeholder="https://..."></div>
+              <div class="form-group">
+                <label>Social Instagram</label>
+                <input type="text" id="set-social-ig" placeholder="https://...">
+              </div>
+              <div class="form-group">
+                <label>Social Telegram</label>
+                <input type="text" id="set-social-tg" placeholder="https://...">
+              </div>
+              <div class="form-group">
+                <label>Social YouTube</label>
+                <input type="text" id="set-social-yt" placeholder="https://...">
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <label>Privacy Policy</label>
+              <textarea id="set-privacy" rows="5"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label>Refund Policy</label>
+              <textarea id="set-refund" rows="5"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label>Tournament Rules</label>
+              <textarea id="set-rules" rows="5"></textarea>
+            </div>
+            <button type="submit" class="btn primary-btn">Save Settings</button>
+          </form>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modals Container -->
+  <div id="modal-container" class="modal-container">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" id="modal-body">
+      <!-- Modal content injected via JS -->
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Loading Spinner Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- jsPDF for Receipt Downloads -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="scriptadmin.js"></script>
+</body>
+</html>
